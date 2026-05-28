@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embody Wealth · Vitality Rituals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A96E;--gold-light:#e8d5b0;--gold-pale:#f7f0e3;
+  --teal:#2A9D8F;--teal-light:#52b5a9;--teal-pale:#e8f5f4;
+  --navy:#1A1A2E;--text:#2c2c3a;--muted:#7a7a8c;
+  --white:#ffffff;--off-white:#fdfcfa;--rose:#fdf0f4;--rose-border:#f0c4d4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;min-height:100vh;}
+#sparkleCanvas{position:fixed;inset:0;pointer-events:none;z-index:0;width:100vw;height:100vh;}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:80px 24px 56px;background:linear-gradient(to bottom,rgba(201,169,110,0.07) 0%,transparent 100%);border-bottom:1px solid rgba(201,169,110,0.2);}
+.hero-eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:20px;font-weight:500;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,9vw,92px);font-weight:300;color:var(--navy);line-height:1.05;margin-bottom:16px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:15px;color:var(--muted);max-width:460px;margin:0 auto;line-height:1.78;}
+
+/* TABS */
+.tab-wrapper{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,169,110,0.2);padding:0 24px;}
+.tab-list{display:flex;max-width:960px;margin:0 auto;overflow-x:auto;scrollbar-width:none;}
+.tab-list::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;padding:18px 22px;background:none;border:none;border-bottom:2px solid transparent;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .25s;white-space:nowrap;display:flex;align-items:center;gap:7px;}
+.tab-btn:hover{color:var(--teal);}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);}
+
+/* PANELS */
+.panels{position:relative;z-index:1;}
+.panel{display:none;max-width:960px;margin:0 auto;padding:64px 24px 100px;animation:fadeIn .35s ease;}
+.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* PANEL INTRO */
+.panel-intro{margin-bottom:48px;}
+.panel-intro .label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:14px;font-weight:500;}
+.panel-intro h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,54px);font-weight:300;color:var(--navy);line-height:1.1;margin-bottom:14px;}
+.panel-intro p{font-size:15px;color:var(--muted);line-height:1.78;max-width:600px;}
+.gold-rule{width:52px;height:1px;background:var(--gold);margin:16px 0 22px;}
+
+/* CALLOUT */
+.callout{background:var(--gold-pale);border:1px solid var(--gold-light);border-radius:4px;padding:22px 26px;margin-top:24px;display:flex;gap:14px;align-items:flex-start;}
+.callout-teal{background:var(--teal-pale);border-color:rgba(42,157,143,0.3);}
+.callout-icon{font-size:19px;flex-shrink:0;margin-top:2px;}
+.callout-text{font-size:14px;color:#6b5d3f;line-height:1.72;}
+.callout-teal .callout-text{color:#1d6b62;}
+.callout-text strong{color:var(--navy);font-weight:500;display:block;margin-bottom:4px;}
+
+/* MORNING TIMELINE */
+.timeline{position:relative;padding-left:52px;}
+.timeline::before{content:'';position:absolute;left:16px;top:14px;bottom:14px;width:1px;background:linear-gradient(to bottom,var(--gold),var(--teal),var(--gold));}
+.timeline-item{position:relative;margin-bottom:42px;opacity:0;transform:translateX(-14px);transition:all .5s ease;}
+.timeline-item.visible{opacity:1;transform:translateX(0);}
+.timeline-dot{position:absolute;left:-43px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--white);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;}
+.timeline-time{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:6px;display:block;}
+.timeline-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--navy);margin-bottom:10px;font-weight:400;}
+.timeline-body{font-size:14px;color:var(--muted);line-height:1.76;max-width:580px;}
+.timeline-tip{display:inline-block;margin-top:10px;padding:5px 13px;background:var(--teal-pale);border-left:2px solid var(--teal);font-size:13px;color:var(--teal);border-radius:0 2px 2px 0;}
+
+/* ── VISUALIZATION CARDS ── */
+.viz-theme-block{margin-bottom:68px;}
+.viz-theme-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid rgba(201,169,110,0.2);}
+.viz-theme-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.viz-theme-icon.gold{background:var(--gold-pale);border:1px solid var(--gold-light);}
+.viz-theme-icon.teal{background:var(--teal-pale);border:1px solid rgba(42,157,143,0.3);}
+.viz-theme-icon.rose{background:var(--rose);border:1px solid var(--rose-border);}
+.viz-theme-label{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;color:var(--navy);}
+.viz-theme-sub{font-size:13px;color:var(--muted);letter-spacing:1px;margin-top:2px;}
+
+/* viz card */
+.viz-card{
+  border:1px solid rgba(201,169,110,0.2);
+  border-radius:8px;overflow:hidden;margin-bottom:20px;
+  background:var(--white);
+  transition:box-shadow .3s,border-color .3s;
+}
+.viz-card:hover{border-color:rgba(201,169,110,0.4);box-shadow:0 8px 32px rgba(201,169,110,0.08);}
+
+/* summary strip (always visible) */
+.viz-summary{padding:26px 28px;}
+.viz-card-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:8px;display:block;}
+.viz-card-title{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--navy);margin-bottom:14px;font-weight:400;}
+.viz-card-duration{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:var(--teal-pale);border-radius:20px;font-size:11px;color:var(--teal);letter-spacing:1.5px;font-weight:500;margin-bottom:16px;}
+.viz-focus-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.viz-focus-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text);line-height:1.6;}
+.viz-focus-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:7px;}
+
+/* TTS player */
+.tts-player{
+  background:linear-gradient(135deg,rgba(42,157,143,0.06),rgba(201,169,110,0.06));
+  border-top:1px solid rgba(201,169,110,0.15);
+  padding:20px 28px;
+  display:flex;align-items:center;gap:16px;
+  flex-wrap:wrap;
+}
+.tts-play-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--teal);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .25s;
+  box-shadow:0 4px 14px rgba(42,157,143,0.3);
+}
+.tts-play-btn:hover{background:var(--teal-light);transform:scale(1.08);}
+.tts-play-btn svg{width:16px;height:16px;fill:white;margin-left:2px;}
+.tts-play-btn.playing svg.icon-play{display:none;}
+.tts-play-btn.playing svg.icon-pause{display:block !important;}
+.tts-play-btn svg.icon-pause{display:none;}
+
+.tts-info{flex:1;min-width:180px;}
+.tts-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:3px;}
+.tts-title-text{font-size:13px;color:var(--navy);font-weight:400;}
+
+.tts-progress-wrap{flex:1;min-width:120px;}
+.tts-progress-track{height:3px;background:rgba(201,169,110,0.2);border-radius:2px;cursor:pointer;position:relative;margin-bottom:6px;}
+.tts-progress-bar{height:100%;background:linear-gradient(to right,var(--teal),var(--gold));border-radius:2px;width:0%;transition:width .5s linear;pointer-events:none;}
+.tts-time{font-size:11px;color:var(--muted);letter-spacing:1px;}
+
+.tts-speed-btn{
+  padding:5px 11px;background:none;border:1px solid rgba(201,169,110,0.3);
+  border-radius:20px;font-family:'Jost',sans-serif;font-size:11px;
+  color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.tts-speed-btn:hover{border-color:var(--teal);color:var(--teal);}
+
+.hypno-link{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:10px 20px;
+  background:var(--navy);color:var(--gold);
+  border-radius:2px;text-decoration:none;
+  font-family:'Jost',sans-serif;font-size:10px;
+  letter-spacing:2.5px;text-transform:uppercase;font-weight:500;
+  transition:all .25s;margin-top:4px;flex-shrink:0;
+}
+.hypno-link:hover{background:var(--teal);color:white;transform:translateY(-2px);}
+.hypno-link svg{width:13px;height:13px;flex-shrink:0;}
+
+/* ICE BATH */
+.steps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.step-card{background:var(--off-white);border:1px solid rgba(201,169,110,0.25);border-radius:4px;padding:28px 24px;position:relative;transition:all .3s;}
+.step-card:hover{border-color:var(--teal-light);box-shadow:0 8px 28px rgba(42,157,143,0.09);transform:translateY(-3px);}
+.step-number{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:rgba(201,169,110,0.18);line-height:1;position:absolute;top:10px;right:14px;}
+.step-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:9px;display:block;}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--navy);margin-bottom:9px;}
+.step-desc{font-size:14px;color:var(--muted);line-height:1.72;}
+
+/* EFT */
+.eft-intro-row{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px;align-items:start;}
+.eft-points-card{background:var(--off-white);border:1px solid rgba(201,169,110,0.2);border-radius:6px;padding:28px 26px;}
+.eft-points-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--navy);margin-bottom:18px;}
+.eft-point-list{list-style:none;}
+.eft-point-list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,169,110,0.12);font-size:14px;color:var(--text);line-height:1.5;align-items:center;}
+.eft-point-list li:last-child{border-bottom:none;}
+.eft-num{width:26px;height:26px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(42,157,143,0.28);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--teal);font-weight:600;flex-shrink:0;}
+.eft-point-name{font-weight:500;color:var(--navy);}
+.eft-point-loc{font-size:12px;color:var(--muted);display:block;margin-top:1px;}
+.eft-how-card{background:var(--gold-pale);border:1px solid var(--gold-light);border-radius:6px;padding:28px 26px;}
+.eft-how-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--navy);margin-bottom:18px;}
+.eft-how-step{display:flex;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(201,169,110,0.18);}
+.eft-how-step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.eft-step-dot{width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;color:white;font-weight:600;flex-shrink:0;margin-top:1px;}
+.eft-step-text{font-size:14px;color:#6b5d3f;line-height:1.7;}
+.eft-step-text strong{color:var(--navy);}
+.eft-theme-section{margin-bottom:56px;}
+.eft-theme-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.eft-theme-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.eft-theme-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--navy);}
+.eft-script-card{border:1px solid rgba(201,169,110,0.2);border-radius:6px;overflow:hidden;margin-bottom:14px;background:var(--white);}
+.eft-script-header{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;transition:background .2s;}
+.eft-script-header:hover{background:rgba(42,157,143,0.04);}
+.eft-script-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500;display:block;margin-bottom:3px;}
+.eft-script-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy);}
+.eft-toggle{width:26px;height:26px;border-radius:50%;border:1px solid rgba(42,157,143,0.35);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:13px;flex-shrink:0;transition:all .3s;}
+.eft-script-card.open .eft-toggle{transform:rotate(45deg);background:var(--teal);color:white;border-color:var(--teal);}
+.eft-script-body{display:none;padding:0 22px 26px;border-top:1px solid rgba(42,157,143,0.12);}
+.eft-script-card.open .eft-script-body{display:block;}
+.eft-setup-phrase{margin:18px 0 14px;padding:14px 18px;background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:0 4px 4px 0;}
+.eft-setup-phrase p{font-size:14px;color:var(--navy);line-height:1.7;font-style:italic;}
+.setup-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:8px;display:block;font-style:normal;}
+.eft-round{margin-top:18px;}
+.eft-round-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:12px;}
+.eft-point-script{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,169,110,0.1);font-size:14px;line-height:1.65;}
+.eft-point-script:last-child{border-bottom:none;}
+.eft-point-tag{font-size:10px;color:var(--teal);font-weight:600;flex-shrink:0;width:26px;padding-top:1px;letter-spacing:1px;}
+.eft-point-words{color:var(--text);font-style:italic;}
+.eft-close-phrase{margin-top:18px;padding:14px 18px;background:var(--gold-pale);border:1px solid rgba(201,169,110,0.3);border-radius:4px;font-size:14px;color:#6b5d3f;line-height:1.7;font-style:italic;}
+
+/* BREATHING */
+.breath-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+.breath-card{padding:30px 26px;border-radius:4px;border:1px solid rgba(201,169,110,0.2);position:relative;overflow:hidden;transition:all .3s;}
+.breath-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--teal),var(--gold));opacity:0;transition:opacity .3s;}
+.breath-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(42,157,143,0.09);border-color:rgba(42,157,143,0.28);}
+.breath-card:hover::before{opacity:1;}
+.breath-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:9px;display:block;}
+.breath-name{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--navy);margin-bottom:8px;}
+.breath-pattern{display:inline-block;margin-bottom:14px;padding:5px 13px;background:var(--teal-pale);border-radius:20px;font-size:12px;color:var(--teal);letter-spacing:1px;font-weight:500;}
+.breath-desc{font-size:14px;color:var(--muted);line-height:1.72;}
+.breath-visual{text-align:center;margin-top:48px;padding:48px 24px;background:linear-gradient(135deg,var(--teal-pale),var(--gold-pale));border-radius:8px;border:1px solid rgba(201,169,110,0.2);}
+.breath-visual h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--navy);margin-bottom:8px;}
+.breath-visual>p{font-size:14px;color:var(--muted);margin-bottom:32px;}
+.breath-circle{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(42,157,143,0.3),rgba(42,157,143,0.06));border:2px solid var(--teal);display:inline-flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy);transition:transform .15s linear;margin-bottom:20px;}
+.breath-status{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:22px;font-weight:500;min-height:18px;}
+.breath-btn{padding:12px 32px;background:var(--teal);color:white;border:none;border-radius:2px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-weight:500;transition:all .25s;}
+.breath-btn:hover{background:var(--teal-light);transform:translateY(-2px);}
+
+/* SERUM */
+.serum-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.ingredient-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(201,169,110,0.14);align-items:flex-start;}
+.ing-circle{width:32px;height:32px;border-radius:50%;background:var(--teal-pale);border:1px solid rgba(42,157,143,0.28);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+.ing-name{font-size:14px;font-weight:500;color:var(--navy);display:block;margin-bottom:4px;}
+.ing-note{font-size:13px;color:var(--muted);line-height:1.6;}
+.serum-how{background:var(--off-white);border-radius:4px;padding:30px 26px;border:1px solid rgba(201,169,110,0.2);}
+.serum-how h3{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--navy);margin-bottom:22px;}
+.serum-step-row{display:flex;gap:14px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(201,169,110,0.12);}
+.serum-step-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.serum-step-num{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);flex-shrink:0;font-style:italic;}
+.serum-step-text{font-size:14px;color:var(--muted);line-height:1.72;padding-top:4px;}
+
+/* BONUS */
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.bonus-card{padding:26px 22px;border:1px solid rgba(201,169,110,0.2);border-radius:4px;transition:all .3s;background:var(--white);position:relative;overflow:hidden;}
+.bonus-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.bonus-card:hover{box-shadow:0 12px 34px rgba(42,157,143,0.08);border-color:rgba(42,157,143,0.22);transform:translateY(-4px);}
+.bonus-card:hover::after{transform:scaleX(1);}
+.bonus-emoji{font-size:26px;margin-bottom:13px;display:block;}
+.bonus-name{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--navy);margin-bottom:9px;}
+.bonus-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* FOOTER */
+.page-footer{text-align:center;padding:72px 24px;background:linear-gradient(to top,rgba(201,169,110,0.06),transparent);border-top:1px solid rgba(201,169,110,0.2);position:relative;z-index:1;}
+.page-footer p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--navy);margin-bottom:12px;}
+.sig{font-size:13px;color:var(--gold);letter-spacing:1px;}
+
+@media(max-width:700px){
+  .breath-grid{grid-template-columns:1fr;}
+  .serum-layout{grid-template-columns:1fr;gap:36px;}
+  .bonus-grid{grid-template-columns:1fr 1fr;}
+  .steps-grid{grid-template-columns:1fr;}
+  .eft-intro-row{grid-template-columns:1fr;}
+  .tts-player{flex-wrap:wrap;}
+}
+@media(max-width:460px){.bonus-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<canvas id="sparkleCanvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">Embody Wealth Inner Circle</span>
+  <h1>Vitality<br><em>Rituals</em></h1>
+  <p class="hero-sub">Visualizations, mindfulness practices, and EFT tapping scripts to keep you energized, clear, and magnetic — in your body, your finances, and your heart.</p>
+</section>
+
+<!-- TABS -->
+<div class="tab-wrapper">
+  <div class="tab-list">
+    <button class="tab-btn active" onclick="showTab('morning',this)"><span>☀️</span>Morning Routine</button>
+    <button class="tab-btn" onclick="showTab('viz',this)"><span>🌙</span>Visualizations</button>
+    <button class="tab-btn" onclick="showTab('eft',this)"><span>🤲</span>EFT Tapping</button>
+    <button class="tab-btn" onclick="showTab('icebath',this)"><span>❄️</span>Ice Face Bath</button>
+    <button class="tab-btn" onclick="showTab('breathing',this)"><span>🌬️</span>Breathing</button>
+    <button class="tab-btn" onclick="showTab('serum',this)"><span>✨</span>Natural Serum</button>
+    <button class="tab-btn" onclick="showTab('bonus',this)"><span>💛</span>More Rituals</button>
+  </div>
+</div>
+
+<div class="panels">
+
+<!-- ── MORNING ── -->
+<div id="panel-morning" class="panel active">
+  <div class="panel-intro">
+    <span class="label">Start Here</span>
+    <h2>The Perfect Morning</h2>
+    <div class="gold-rule"></div>
+    <p>This isn't about discipline. It's about designing a morning that fills you up before the world starts pulling at you. Pick what works. Leave what doesn't. The goal is to feel like yourself before the day begins.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-dot">💧</div><span class="timeline-time">Upon Waking · 5 min</span><p class="timeline-title">Water First, Always</p><p class="timeline-body">Before your phone. Before coffee. 16oz of warm water with half a lemon squeezed in. Add a pinch of sea salt for electrolytes. Your body just spent 7–8 hours without water. This is the simplest thing you can do for your energy all day.</p><span class="timeline-tip">Add a teaspoon of raw honey if your body craves something sweet first thing.</span></div>
+    <div class="timeline-item"><div class="timeline-dot">☀️</div><span class="timeline-time">First 15 Minutes · Outside</span><p class="timeline-title">Morning Light</p><p class="timeline-body">Step outside. Face the sun. Eyes open, just not directly at it. Ten minutes of natural light before you look at a screen resets your circadian rhythm, boosts serotonin, and tells your body it's safe to be awake. This one habit improves your sleep that same night.</p><span class="timeline-tip">Barefoot on grass while you do this = bonus grounding.</span></div>
+    <div class="timeline-item"><div class="timeline-dot">❄️</div><span class="timeline-time">Before Shower · 5 min</span><p class="timeline-title">Ice Face Bath</p><p class="timeline-body">A bowl of ice water. Face in for 10–15 seconds. Breathe. Repeat 3–5 times. Activates your vagus nerve, reduces inflammation, wakes up your lymphatic system. Two minutes. Your skin will show it all day.</p><span class="timeline-tip">See the Ice Face Bath tab for the full how-to.</span></div>
+    <div class="timeline-item"><div class="timeline-dot">🌬️</div><span class="timeline-time">Post-Shower · 5 min</span><p class="timeline-title">Box Breathing to Set Your State</p><p class="timeline-body">Inhale 4. Hold 4. Exhale 4. Hold 4. Four rounds. Use it to decide what kind of energy you're bringing into your day. Set your intention on the exhale.</p><span class="timeline-tip">See the Breathing tab for a live timer and all four techniques.</span></div>
+    <div class="timeline-item"><div class="timeline-dot">🌙</div><span class="timeline-time">10–15 Min · Still</span><p class="timeline-title">Visualization Practice</p><p class="timeline-body">Before your mind gets crowded, spend 10–15 minutes in a wealth, health, or love visualization. The morning is when your subconscious is most receptive — right after sleep your brainwaves are still in theta state. Use that window.</p><span class="timeline-tip">See the Visualizations tab — each one has a guided audio player.</span></div>
+    <div class="timeline-item"><div class="timeline-dot">✨</div><span class="timeline-time">Skincare · 3 min</span><p class="timeline-title">Apply Your Natural Serum</p><p class="timeline-body">3–4 drops into your palms. Press into slightly damp skin. Take 60 seconds for a slow upward facial massage. Moving lymph, boosting circulation, and giving yourself one full minute of intentional touch.</p><span class="timeline-tip">Full recipe in the Natural Serum tab.</span></div>
+    <div class="timeline-item"><div class="timeline-dot">📖</div><span class="timeline-time">5 Min · Before Devices</span><p class="timeline-title">One Intention. Written Down.</p><p class="timeline-body">Not a to-do list. One sentence. What do you want to feel at the end of today? Write it and close the notebook. This takes 90 seconds and rewires how your brain filters the entire day.</p><span class="timeline-tip">Then — and only then — you can check your phone.</span></div>
+    <div class="timeline-item"><div class="timeline-dot">☕</div><span class="timeline-time">When You're Ready</span><p class="timeline-title">Coffee or Tea. Slowly.</p><p class="timeline-body">Wait at least 90 minutes after waking before caffeine. This lets your cortisol peak naturally so the caffeine adds to your energy instead of riding on stress hormones.</p><span class="timeline-tip">Matcha is a gentler option if caffeine crashes hit you hard.</span></div>
+  </div>
+  <div class="callout" style="margin-top:48px;"><div class="callout-icon">💛</div><div class="callout-text"><strong>Aurailia's Note</strong>You don't have to do all of this. Even three of these — water, light, and visualization — will change how you feel. The goal isn't perfection. It's building a morning that belongs to you before the world gets its turn.</div></div>
+</div>
+
+<!-- ── VISUALIZATIONS ── -->
+<div id="panel-viz" class="panel">
+  <div class="panel-intro">
+    <span class="label">Mindfulness · Manifestation</span>
+    <h2>Guided Visualizations</h2>
+    <div class="gold-rule"></div>
+    <p>Each visualization has a summary of what to focus on, plus a guided audio player that reads the full script aloud. Find a quiet place. Close your eyes after hitting play. Morning is the most powerful time — your subconscious is wide open right after sleep.</p>
+  </div>
+
+  <!-- WEALTH -->
+  <div class="viz-theme-block">
+    <div class="viz-theme-header">
+      <div class="viz-theme-icon gold">💰</div>
+      <div><p class="viz-theme-label">Wealth</p><p class="viz-theme-sub">Abundance · Cashflow · CEO Identity</p></div>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-summary">
+        <span class="viz-card-label">Visualization 1 · Wealth</span>
+        <p class="viz-card-title">Living from the End — Your Wealthy Life Now</p>
+        <span class="viz-card-duration">🕐 10–15 minutes</span>
+        <ul class="viz-focus-list">
+          <li><div class="viz-focus-dot"></div>See yourself six months from now — waking up in a life that feels like yours. Consistent income. No urgency. Just ease.</li>
+          <li><div class="viz-focus-dot"></div>Feel the Stripe notification. Not with surprise — with the settledness of someone who expects good news.</li>
+          <li><div class="viz-focus-dot"></div>A soulmate client finds you and says "I just knew." Your frequency did the work while you were living your life.</li>
+          <li><div class="viz-focus-dot"></div>Stay in the feeling — not as fantasy, but as a memory of something already on its way.</li>
+        </ul>
+      </div>
+      <div class="tts-player" id="player-w1">
+        <button class="tts-play-btn" onclick="toggleTTS('w1')" title="Play guided visualization">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="tts-info">
+          <span class="tts-label">Guided Audio</span>
+          <p class="tts-title-text" id="status-w1">Press play — close your eyes after a moment</p>
+        </div>
+        <div class="tts-progress-wrap">
+          <div class="tts-progress-track" onclick="seekTTS('w1', event)"><div class="tts-progress-bar" id="bar-w1"></div></div>
+          <span class="tts-time" id="time-w1">0:00</span>
+        </div>
+        <button class="tts-speed-btn" onclick="cycleSpeed('w1')" id="speed-w1">1× speed</button>
+        <a href="#YOUR-LINK-HERE" class="hypno-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+          Hypnosis
+        </a>
+      </div>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-summary">
+        <span class="viz-card-label">Visualization 2 · Wealth</span>
+        <p class="viz-card-title">The CEO Identity — Becoming Her Now</p>
+        <span class="viz-card-duration">🕐 8–10 minutes</span>
+        <ul class="viz-focus-list">
+          <li><div class="viz-focus-dot"></div>See the version of you who stopped waiting for permission. She knows her offer, her worth, her answer when someone asks what she does.</li>
+          <li><div class="viz-focus-dot"></div>Watch how she carries herself — not performing confidence, but rooted in it.</li>
+          <li><div class="viz-focus-dot"></div>Step into her body. Feel how she breathes. What she says yes to. What she declines without explanation.</li>
+          <li><div class="viz-focus-dot"></div>She's not a fantasy. She's a direction. And you're already moving.</li>
+        </ul>
+      </div>
+      <div class="tts-player" id="player-w2">
+        <button class="tts-play-btn" onclick="toggleTTS('w2')" title="Play guided visualization">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="tts-info">
+          <span class="tts-label">Guided Audio</span>
+          <p class="tts-title-text" id="status-w2">Press play — close your eyes after a moment</p>
+        </div>
+        <div class="tts-progress-wrap">
+          <div class="tts-progress-track" onclick="seekTTS('w2', event)"><div class="tts-progress-bar" id="bar-w2"></div></div>
+          <span class="tts-time" id="time-w2">0:00</span>
+        </div>
+        <button class="tts-speed-btn" onclick="cycleSpeed('w2')" id="speed-w2">1× speed</button>
+        <a href="#YOUR-LINK-HERE" class="hypno-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+          Hypnosis
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEALTH -->
+  <div class="viz-theme-block">
+    <div class="viz-theme-header">
+      <div class="viz-theme-icon teal">🌿</div>
+      <div><p class="viz-theme-label">Health</p><p class="viz-theme-sub">Energy · Vitality · Body Connection</p></div>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-summary">
+        <span class="viz-card-label">Visualization 3 · Health</span>
+        <p class="viz-card-title">Your Vibrant, Energized Body</p>
+        <span class="viz-card-duration">🕐 10–12 minutes</span>
+        <ul class="viz-focus-list">
+          <li><div class="viz-focus-dot"></div>A warm golden light gathers at the crown of your head and moves slowly through every part of your body — loosening tension, moving stagnant energy.</li>
+          <li><div class="viz-focus-dot"></div>Anywhere there's been pain or fatigue, the light moves through it like warmth through cold water.</li>
+          <li><div class="viz-focus-dot"></div>Your whole body fills with the feeling of being genuinely alive — not amped up, but deeply energized.</li>
+          <li><div class="viz-focus-dot"></div>Tell your body: I hear you. I'm here. I'm taking care of you.</li>
+        </ul>
+      </div>
+      <div class="tts-player" id="player-h1">
+        <button class="tts-play-btn" onclick="toggleTTS('h1')" title="Play guided visualization">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="tts-info">
+          <span class="tts-label">Guided Audio</span>
+          <p class="tts-title-text" id="status-h1">Press play — close your eyes after a moment</p>
+        </div>
+        <div class="tts-progress-wrap">
+          <div class="tts-progress-track" onclick="seekTTS('h1', event)"><div class="tts-progress-bar" id="bar-h1"></div></div>
+          <span class="tts-time" id="time-h1">0:00</span>
+        </div>
+        <button class="tts-speed-btn" onclick="cycleSpeed('h1')" id="speed-h1">1× speed</button>
+        <a href="#YOUR-LINK-HERE" class="hypno-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+          Hypnosis
+        </a>
+      </div>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-summary">
+        <span class="viz-card-label">Visualization 4 · Health</span>
+        <p class="viz-card-title">Cellular Healing — Your Body Knows</p>
+        <span class="viz-card-duration">🕐 8–10 minutes</span>
+        <ul class="viz-focus-list">
+          <li><div class="viz-focus-dot"></div>Turn your attention inward — past thoughts, past feelings, all the way into your physical body and the intelligence already working inside it.</li>
+          <li><div class="viz-focus-dot"></div>Bring awareness to any place that needs support. Breathe into it like warmth into cold hands. Your cells respond to your attention.</li>
+          <li><div class="viz-focus-dot"></div>See this area whole and vibrant — every cell doing its job, clear and supported.</li>
+          <li><div class="viz-focus-dot"></div>Repeat silently: My body is my home. My body is healing. My body knows what to do.</li>
+        </ul>
+      </div>
+      <div class="tts-player" id="player-h2">
+        <button class="tts-play-btn" onclick="toggleTTS('h2')" title="Play guided visualization">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="tts-info">
+          <span class="tts-label">Guided Audio</span>
+          <p class="tts-title-text" id="status-h2">Press play — close your eyes after a moment</p>
+        </div>
+        <div class="tts-progress-wrap">
+          <div class="tts-progress-track" onclick="seekTTS('h2', event)"><div class="tts-progress-bar" id="bar-h2"></div></div>
+          <span class="tts-time" id="time-h2">0:00</span>
+        </div>
+        <button class="tts-speed-btn" onclick="cycleSpeed('h2')" id="speed-h2">1× speed</button>
+        <a href="#YOUR-LINK-HERE" class="hypno-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+          Hypnosis
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOVE -->
+  <div class="viz-theme-block">
+    <div class="viz-theme-header">
+      <div class="viz-theme-icon rose">💗</div>
+      <div><p class="viz-theme-label">Love</p><p class="viz-theme-sub">Partnership · Self-Worth · Magnetic Attraction</p></div>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-summary">
+        <span class="viz-card-label">Visualization 5 · Love</span>
+        <p class="viz-card-title">Your Person — Already on Their Way</p>
+        <span class="viz-card-duration">🕐 10–12 minutes</span>
+        <ul class="viz-focus-list">
+          <li><div class="viz-focus-dot"></div>Don't focus on what they look like. Feel the quality of the relationship — what it's like to be truly known, all of you received, all of you loved.</li>
+          <li><div class="viz-focus-dot"></div>Feel what it's like to say what you think without editing yourself first. To take up the space you actually need.</li>
+          <li><div class="viz-focus-dot"></div>This love doesn't drain you. It replenishes you. You're both choosing each other on purpose.</li>
+          <li><div class="viz-focus-dot"></div>Bring your attention to your heart. Let it be open — not grasping, not searching. Just ready to receive.</li>
+        </ul>
+      </div>
+      <div class="tts-player" id="player-l1">
+        <button class="tts-play-btn" onclick="toggleTTS('l1')" title="Play guided visualization">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="tts-info">
+          <span class="tts-label">Guided Audio</span>
+          <p class="tts-title-text" id="status-l1">Press play — close your eyes after a moment</p>
+        </div>
+        <div class="tts-progress-wrap">
+          <div class="tts-progress-track" onclick="seekTTS('l1', event)"><div class="tts-progress-bar" id="bar-l1"></div></div>
+          <span class="tts-time" id="time-l1">0:00</span>
+        </div>
+        <button class="tts-speed-btn" onclick="cycleSpeed('l1')" id="speed-l1">1× speed</button>
+        <a href="#YOUR-LINK-HERE" class="hypno-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+          Hypnosis
+        </a>
+      </div>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-summary">
+        <span class="viz-card-label">Visualization 6 · Love</span>
+        <p class="viz-card-title">Loving Yourself First — The Foundation</p>
+        <span class="viz-card-duration">🕐 8–10 minutes</span>
+        <ul class="viz-focus-list">
+          <li><div class="viz-focus-dot"></div>See yourself the way someone who loves you deeply would — noticing all the ways you try, all the times you got back up.</li>
+          <li><div class="viz-focus-dot"></div>Place your hand on your chest. Feel the warmth of your own palm. Your body responds to your own touch — you have the ability to comfort yourself.</li>
+          <li><div class="viz-focus-dot"></div>Say the thing you've been waiting for someone else to say. Say it to yourself. Mean it.</li>
+          <li><div class="viz-focus-dot"></div>You don't have to earn this. You get to be loved exactly as you are today — the version still figuring it out.</li>
+        </ul>
+      </div>
+      <div class="tts-player" id="player-l2">
+        <button class="tts-play-btn" onclick="toggleTTS('l2')" title="Play guided visualization">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="tts-info">
+          <span class="tts-label">Guided Audio</span>
+          <p class="tts-title-text" id="status-l2">Press play — close your eyes after a moment</p>
+        </div>
+        <div class="tts-progress-wrap">
+          <div class="tts-progress-track" onclick="seekTTS('l2', event)"><div class="tts-progress-bar" id="bar-l2"></div></div>
+          <span class="tts-time" id="time-l2">0:00</span>
+        </div>
+        <button class="tts-speed-btn" onclick="cycleSpeed('l2')" id="speed-l2">1× speed</button>
+        <a href="#YOUR-LINK-HERE" class="hypno-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+          Hypnosis
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🌙</div>
+    <div class="callout-text"><strong>Aurailia's Note</strong>The most powerful time to use these is right after waking — before your phone, before conversation, before the day has a chance to tell you who you are. Five minutes of this in the morning is worth more than an hour at night. Your subconscious is most open right now. Use that window.</div>
+  </div>
+</div>
+
+<!-- ── EFT ── -->
+<div id="panel-eft" class="panel">
+  <div class="panel-intro">
+    <span class="label">Emotional Freedom Technique</span>
+    <h2>EFT Tapping Scripts</h2>
+    <div class="gold-rule"></div>
+    <p>EFT works by tapping specific meridian points while speaking the truth of what you're feeling — then shifting it. Use these when resistance, fear, or doubt shows up around wealth, health, or love.</p>
+  </div>
+  <div class="eft-intro-row">
+    <div class="eft-points-card">
+      <h3>The Tapping Points</h3>
+      <ul class="eft-point-list">
+        <li><div class="eft-num">KC</div><div><span class="eft-point-name">Karate Chop</span><span class="eft-point-loc">Side of hand, below the pinky</span></div></li>
+        <li><div class="eft-num">EB</div><div><span class="eft-point-name">Eyebrow</span><span class="eft-point-loc">Inside corner, where brow begins</span></div></li>
+        <li><div class="eft-num">SE</div><div><span class="eft-point-name">Side of Eye</span><span class="eft-point-loc">Outer corner, on the bone</span></div></li>
+        <li><div class="eft-num">UE</div><div><span class="eft-point-name">Under Eye</span><span class="eft-point-loc">Directly below pupil, on cheekbone</span></div></li>
+        <li><div class="eft-num">UN</div><div><span class="eft-point-name">Under Nose</span><span class="eft-point-loc">Between nose and upper lip</span></div></li>
+        <li><div class="eft-num">CH</div><div><span class="eft-point-name">Chin</span><span class="eft-point-loc">Crease between lower lip and chin</span></div></li>
+        <li><div class="eft-num">CB</div><div><span class="eft-point-name">Collarbone</span><span class="eft-point-loc">Below collarbone, beside sternum</span></div></li>
+        <li><div class="eft-num">UA</div><div><span class="eft-point-name">Under Arm</span><span class="eft-point-loc">About 4 inches below armpit</span></div></li>
+        <li><div class="eft-num">TH</div><div><span class="eft-point-name">Top of Head</span><span class="eft-point-loc">Crown of the head</span></div></li>
+      </ul>
+    </div>
+    <div class="eft-how-card">
+      <h3>How to Tap</h3>
+      <div class="eft-how-step"><div class="eft-step-dot">1</div><p class="eft-step-text"><strong>Identify the feeling.</strong> Rate the intensity 0–10. This is your starting point — check back at the end.</p></div>
+      <div class="eft-how-step"><div class="eft-step-dot">2</div><p class="eft-step-text"><strong>Setup phrase.</strong> Tap the Karate Chop point and repeat the setup phrase three times. Acknowledges the feeling without judgment.</p></div>
+      <div class="eft-how-step"><div class="eft-step-dot">3</div><p class="eft-step-text"><strong>Tap through the points.</strong> Use 2–4 fingertips. Tap 5–7 times on each point while saying the reminder phrase out loud.</p></div>
+      <div class="eft-how-step"><div class="eft-step-dot">4</div><p class="eft-step-text"><strong>The shift round.</strong> Tap through again with new language — moving from the block toward what's possible.</p></div>
+      <div class="eft-how-step"><div class="eft-step-dot">5</div><p class="eft-step-text"><strong>Check the number.</strong> Take a breath. Rate the intensity again. Dropping from a 7 to a 4 in one round is real progress.</p></div>
+    </div>
+  </div>
+
+  <!-- WEALTH EFT -->
+  <div class="eft-theme-section">
+    <div class="eft-theme-header"><div class="eft-theme-dot" style="background:var(--gold);"></div><p class="eft-theme-title">Wealth Tapping Scripts</p></div>
+    <div class="eft-script-card" id="eft1">
+      <div class="eft-script-header" onclick="toggleEft('eft1')"><div><span class="eft-script-label">Block</span><p class="eft-script-title">I don't believe I can make consistent money</p></div><div class="eft-toggle">+</div></div>
+      <div class="eft-script-body">
+        <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase — tap Karate Chop, repeat 3×</span><p>"Even though I don't really believe I can make consistent money, and part of me is still waiting for it to fall apart — I deeply and completely accept myself anyway."</p></div>
+        <div class="eft-round"><p class="eft-round-title">Round 1 — The Truth</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I don't fully believe consistent income is available to me.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">I've had months that felt good and then watched it disappear.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">Part of me keeps waiting for the other shoe to drop.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">I'm afraid to trust it even when things are going well.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I hold my breath when money comes in — like it's not really mine.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">What if I can't sustain it? What if it's just a fluke?</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">This fear has been here a long time. I learned it somewhere.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">And I'm ready to learn something different.</span></div>
+        </div>
+        <div class="eft-round" style="margin-top:18px;"><p class="eft-round-title">Round 2 — The Shift</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">What if consistent money is actually available to me?</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">What if my nervous system is just learning a new normal?</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">Other women have built this. I'm not fundamentally different from them.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">I'm allowed to receive money and trust that more is coming.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">My income can grow in ways I haven't imagined yet.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I am building something real. Something that lasts.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I am safe with money coming in. I am safe when it keeps coming.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">Consistent income is my new normal. My body is learning this now.</span></div>
+        </div>
+        <div class="eft-close-phrase">"I release the old pattern of bracing for loss. I open to receiving with ease. I trust what I'm building. And I trust myself to build it."</div>
+      </div>
+    </div>
+    <div class="eft-script-card" id="eft2">
+      <div class="eft-script-header" onclick="toggleEft('eft2')"><div><span class="eft-script-label">Block</span><p class="eft-script-title">I feel guilty charging what I'm worth</p></div><div class="eft-toggle">+</div></div>
+      <div class="eft-script-body">
+        <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase — tap Karate Chop, repeat 3×</span><p>"Even though I feel guilty charging what I'm actually worth, and part of me believes I should help people for less — I deeply and completely love and accept myself."</p></div>
+        <div class="eft-round"><p class="eft-round-title">Round 1 — The Truth</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">Saying my price out loud still feels like too much.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">What if they think I'm greedy? What if I lose them?</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I add more to the offer instead of just holding the number.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">Somewhere I learned that money and service don't go together.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">But that belief is costing me. And it's costing my clients too.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">Because when I undercharge I resent the work. That serves no one.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I'm ready to let this old story go.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I choose to believe something different now.</span></div>
+        </div>
+        <div class="eft-round" style="margin-top:18px;"><p class="eft-round-title">Round 2 — The Shift</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">My price reflects the transformation I create. Not just my time.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">The woman who truly needs my work will invest in it.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">Charging well means I can show up fully. That's better for both of us.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">My gifts are worth every penny I charge for them.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I can say my price clearly and let it stand.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I don't need to justify it. I don't need to add to it. It's enough.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">Receiving money for my work is not greed. It's sustainability.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I charge what I'm worth. And the right people say yes.</span></div>
+        </div>
+        <div class="eft-close-phrase">"I release the guilt. I release the need to make myself smaller. I am worth the investment. My work creates real change. And I receive payment for it with pride."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEALTH EFT -->
+  <div class="eft-theme-section">
+    <div class="eft-theme-header"><div class="eft-theme-dot" style="background:var(--teal);"></div><p class="eft-theme-title">Health Tapping Scripts</p></div>
+    <div class="eft-script-card" id="eft3">
+      <div class="eft-script-header" onclick="toggleEft('eft3')"><div><span class="eft-script-label">Block</span><p class="eft-script-title">I'm exhausted and I can't seem to get my energy back</p></div><div class="eft-toggle">+</div></div>
+      <div class="eft-script-body">
+        <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase — tap Karate Chop, repeat 3×</span><p>"Even though I am exhausted and I don't know how to get my energy back — even though I'm running on empty and I've been here for a while — I deeply and completely accept myself and this body."</p></div>
+        <div class="eft-round"><p class="eft-round-title">Round 1 — The Truth</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I am so tired. This kind of tired isn't fixed by sleep.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">I've been giving so much and I don't know how to stop.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">My body keeps asking me to slow down and I keep pushing.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">I'm afraid that if I rest, everything will fall apart.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I feel guilty for being tired. Like I should be stronger than this.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">My body is not the problem. My body is communicating.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I'm willing to listen to what it needs.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I give myself permission to restore.</span></div>
+        </div>
+        <div class="eft-round" style="margin-top:18px;"><p class="eft-round-title">Round 2 — The Shift</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">My body knows how to restore itself. It's done it before.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">Rest is not weakness. Rest is how energy is built.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I am allowed to receive. I am allowed to be filled back up.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">My energy is returning. My body is responsive to my care.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I choose to stop draining myself for everyone else first.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">My vitality matters. My health is the foundation of everything.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I am safe to slow down. Things will still get done.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I am choosing myself. And that is the most important choice today.</span></div>
+        </div>
+        <div class="eft-close-phrase">"My energy is a resource I protect and replenish. I release the belief that exhaustion is noble. I am worthy of vitality, rest, and a body that feels good to live in."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOVE EFT -->
+  <div class="eft-theme-section">
+    <div class="eft-theme-header"><div class="eft-theme-dot" style="background:#d4688a;"></div><p class="eft-theme-title">Love Tapping Scripts</p></div>
+    <div class="eft-script-card" id="eft4">
+      <div class="eft-script-header" onclick="toggleEft('eft4')"><div><span class="eft-script-label">Block</span><p class="eft-script-title">I'm afraid love will hurt me again</p></div><div class="eft-toggle">+</div></div>
+      <div class="eft-script-body">
+        <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase — tap Karate Chop, repeat 3×</span><p>"Even though I'm afraid that if I open my heart again I'll get hurt — even though part of me has decided it's safer to stay closed — I deeply and completely love and accept myself."</p></div>
+        <div class="eft-round"><p class="eft-round-title">Round 1 — The Truth</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I've been hurt before. My heart remembers.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">Part of me decided staying closed was the safer choice.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I built walls that kept the pain out — and the love out too.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">I'm afraid that wanting love makes me vulnerable to losing it.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">This protection is costing me more than the risk ever did.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I honor the part of me that was just trying to keep me safe.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">And I'm ready to feel safe enough to open again.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">I'm ready for something different.</span></div>
+        </div>
+        <div class="eft-round" style="margin-top:18px;"><p class="eft-round-title">Round 2 — The Shift</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">Past pain does not define what love will look like in my future.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">I am wiser now. I know myself better. I choose differently.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I am allowed to want love. That wanting is not weakness.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">I can open my heart and still trust my own discernment.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">The right love will not require me to brace. It will feel like home.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I am magnetic to love that matches who I actually am.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I am safe to be seen. I am safe to be loved. I am safe to receive.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">My heart knows how to open. I'm giving it permission now.</span></div>
+        </div>
+        <div class="eft-close-phrase">"I release the armor I no longer need. I release the fear that love has to hurt. I am open, ready, and worthy of a love that is safe, chosen, and real."</div>
+      </div>
+    </div>
+    <div class="eft-script-card" id="eft5">
+      <div class="eft-script-header" onclick="toggleEft('eft5')"><div><span class="eft-script-label">Block</span><p class="eft-script-title">I don't feel lovable as I am right now</p></div><div class="eft-toggle">+</div></div>
+      <div class="eft-script-body">
+        <div class="eft-setup-phrase"><span class="setup-label">Setup Phrase — tap Karate Chop, repeat 3×</span><p>"Even though I don't fully feel lovable right now — even though part of me believes I need to be further along before I deserve love — I deeply and completely accept myself exactly as I am today."</p></div>
+        <div class="eft-round"><p class="eft-round-title">Round 1 — The Truth</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I keep waiting until I'm a better version of myself.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">Until I've healed more. Weigh less. Have it more together.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I don't fully believe someone could love this version of me.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">So I hold myself back. I don't fully show up. I hedge.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">But what if the version of me right now is already lovable?</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">What if love doesn't require me to earn it first?</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I'm willing to consider that I'm already enough.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">Even here. Even now. Even as I'm still becoming.</span></div>
+        </div>
+        <div class="eft-round" style="margin-top:18px;"><p class="eft-round-title">Round 2 — The Shift</p>
+          <div class="eft-point-script"><span class="eft-point-tag">EB</span><span class="eft-point-words">I am lovable right now. Not someday. Now.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">SE</span><span class="eft-point-words">The version of me that's figuring it out is worthy of love.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UE</span><span class="eft-point-words">I don't have to perform lovability. I just have to be myself.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UN</span><span class="eft-point-words">The right person will love me for exactly who I am.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CH</span><span class="eft-point-words">I start by loving myself here. This opens the door for love to enter.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">CB</span><span class="eft-point-words">I am practicing receiving love by giving it to myself first.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">UA</span><span class="eft-point-words">I am worthy. I am lovable. I am ready.</span></div>
+          <div class="eft-point-script"><span class="eft-point-tag">TH</span><span class="eft-point-words">Love recognizes me. And I recognize it back.</span></div>
+        </div>
+        <div class="eft-close-phrase">"I release the condition that I must be perfect to be loved. I am lovable as I am, where I am, right now. And I open to experiencing that truth in my body — not just my mind."</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout callout-teal"><div class="callout-icon">🤲</div><div class="callout-text"><strong>When to Tap</strong>Whenever resistance shows up — before a sales call, when you're about to raise your prices, when your body feels depleted, when old relationship patterns get triggered. Seven minutes of tapping on what's coming up right now is one of the highest-return practices you have access to.</div></div>
+</div>
+
+<!-- ICE BATH -->
+<div id="panel-icebath" class="panel">
+  <div class="panel-intro"><span class="label">Face + Energy</span><h2>The Morning Ice Face Bath</h2><div class="gold-rule"></div><p>Cold therapy for your face isn't just a beauty trick. It wakes up your nervous system, reduces inflammation, tightens pores, and sends a signal to your body that you're ready. Two minutes that changes the whole morning.</p></div>
+  <div class="steps-grid">
+    <div class="step-card"><span class="step-number">1</span><span class="step-label">Prepare</span><p class="step-title">Fill the Bowl</p><p class="step-desc">Cold water, a generous handful of ice. Add a few drops of rose water if you have it, or a slice of cucumber. Keep it simple — just something that makes your skin wake up.</p></div>
+    <div class="step-card"><span class="step-number">2</span><span class="step-label">Submerge</span><p class="step-title">Face In, 10–15 Seconds</p><p class="step-desc">Take a breath in. Lower your face into the water. Hold 10–15 seconds. Come up. Breathe. Repeat 3–5 times. The first round is always the hardest. By round three you'll wonder why you don't do this every day.</p></div>
+    <div class="step-card"><span class="step-number">3</span><span class="step-label">Pat Dry</span><p class="step-title">Gentle Touch Only</p><p class="step-desc">No rubbing. Press a clean towel gently to your face and let it absorb the moisture. Your face has just been through something — treat it accordingly.</p></div>
+    <div class="step-card"><span class="step-number">4</span><span class="step-label">Seal It In</span><p class="step-title">Serum While Skin Is Cool</p><p class="step-desc">Apply your serum or moisturizer immediately while your skin is still slightly cool. This is when everything absorbs the best — your pores are tightened and receptive.</p></div>
+  </div>
+  <div class="callout" style="margin-top:28px;"><div class="callout-icon">❄️</div><div class="callout-text"><strong>Why It Works</strong>Cold water triggers the mammalian dive reflex — heart rate slows, blood redistributes, vagus nerve activates. That's physiological calm built into seconds. The post-ice glow is real, not imagined.</div></div>
+  <div class="callout callout-teal" style="margin-top:14px;"><div class="callout-icon">✨</div><div class="callout-text"><strong>Optional Additions</strong>Green tea cooled overnight instead of plain water. A drop of peppermint essential oil — keep away from eyes. Aloe vera water for soothing. Rose petals if you're feeling ceremonial — which you should be.</div></div>
+</div>
+
+<!-- BREATHING -->
+<div id="panel-breathing" class="panel">
+  <div class="panel-intro"><span class="label">Nervous System</span><h2>Breathing Techniques</h2><div class="gold-rule"></div><p>These aren't relaxation tools. They regulate your nervous system, shift your state, and change your energy in minutes. Pick the one that matches what you need right now.</p></div>
+  <div class="breath-grid">
+    <div class="breath-card"><span class="breath-tag">Calm + Ground</span><p class="breath-name">4-7-8 Breath</p><span class="breath-pattern">Inhale 4 · Hold 7 · Exhale 8</span><p class="breath-desc">Activates the parasympathetic nervous system within two rounds. Use before a sales call, after a difficult conversation, or when anxiety is running the show. The long exhale is where the release happens.</p></div>
+    <div class="breath-card"><span class="breath-tag">Energize + Activate</span><p class="breath-name">Box Breathing</p><span class="breath-pattern">Inhale 4 · Hold 4 · Exhale 4 · Hold 4</span><p class="breath-desc">Equal counts create balance and clarity. Use in the morning to anchor your focus or before deep creative or business work. This is what Navy SEALs use before high-stakes situations.</p></div>
+    <div class="breath-card"><span class="breath-tag">Release + Reset</span><p class="breath-name">Lion's Breath</p><span class="breath-pattern">Deep inhale · Open mouth · Exhale "haaa"</span><p class="breath-desc">Inhale deeply through your nose, open your mouth wide, stick out your tongue, exhale fully with a "haaa" sound. Three rounds. It sounds strange. Works immediately. Releases tension in the jaw and chest.</p></div>
+    <div class="breath-card"><span class="breath-tag">Clarity + Focus</span><p class="breath-name">Alternate Nostril</p><span class="breath-pattern">Right thumb closes right · Inhale left · Switch · Exhale right</span><p class="breath-desc">Balances left and right brain hemispheres. Use before a big decision, after a long day, or when your thoughts feel scattered. Five minutes changes everything about how you think.</p></div>
+  </div>
+  <div class="breath-visual">
+    <h3>Box Breathing Timer</h3>
+    <p>Use this whenever you need to reset. Four rounds takes under 2 minutes.</p>
+    <div><div class="breath-circle" id="breathCircle">Ready</div></div>
+    <p class="breath-status" id="breathStatus"></p>
+    <button class="breath-btn" onclick="startBreath()">Begin Box Breathing</button>
+  </div>
+</div>
+
+<!-- SERUM -->
+<div id="panel-serum" class="panel">
+  <div class="panel-intro"><span class="label">Natural Skincare</span><h2>The Natural Face Serum</h2><div class="gold-rule"></div><p>A few drops of the right oils does more than a full shelf of synthetic products. This is what I actually use. Simple, potent, and something your skin recognizes.</p></div>
+  <div class="serum-layout">
+    <div>
+      <p style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:22px;">What Goes In It</p>
+      <div class="ingredient-item"><div class="ing-circle">🌹</div><div><span class="ing-name">Rosehip Seed Oil</span><span class="ing-note">The base. Rich in vitamins A and C. Regenerates skin, fades hyperpigmentation, doesn't clog pores. 15–20 drops.</span></div></div>
+      <div class="ingredient-item"><div class="ing-circle">🌿</div><div><span class="ing-name">Jojoba Oil</span><span class="ing-note">Closest oil to your skin's own sebum. Balances oil production. Works for every skin type. 10 drops.</span></div></div>
+      <div class="ingredient-item"><div class="ing-circle">🌲</div><div><span class="ing-name">Frankincense Essential Oil</span><span class="ing-note">Anti-inflammatory and deeply nourishing. Reduces fine lines. Known to elevate your frequency. 3 drops.</span></div></div>
+      <div class="ingredient-item"><div class="ing-circle">🌸</div><div><span class="ing-name">Rose Essential Oil</span><span class="ing-note">For moisture, glow, and a frequency that genuinely makes you feel something good. 2 drops.</span></div></div>
+      <div class="ingredient-item"><div class="ing-circle">🌻</div><div><span class="ing-name">Vitamin E Oil</span><span class="ing-note">Antioxidant protection and natural preservative. Extends the shelf life of your blend. 3–4 drops.</span></div></div>
+      <div class="callout" style="margin-top:26px;"><div class="callout-icon">✨</div><div class="callout-text"><strong>Aurailia's Note</strong>I sometimes add a tiny drop of ylang ylang for its balancing properties — physically and energetically. Test new additions one at a time so you know what your skin loves.</div></div>
+    </div>
+    <div class="serum-how">
+      <h3>How to Make + Use It</h3>
+      <div class="serum-step-row"><div class="serum-step-num">1</div><p class="serum-step-text">Combine oils in a 1oz amber glass dropper bottle. Roll gently to blend — don't shake.</p></div>
+      <div class="serum-step-row"><div class="serum-step-num">2</div><p class="serum-step-text">Apply 3–4 drops to clean, slightly damp skin. Press in with your palms — don't rub.</p></div>
+      <div class="serum-step-row"><div class="serum-step-num">3</div><p class="serum-step-text">Use upward, circular motions for 60 seconds — a mini facial massage that boosts circulation and moves lymph.</p></div>
+      <div class="serum-step-row"><div class="serum-step-num">4</div><p class="serum-step-text">Store away from light and heat. Shelf life 6–12 months. If it starts to smell off, make a fresh batch.</p></div>
+      <div style="margin-top:24px;padding:18px 20px;background:var(--teal-pale);border-radius:4px;border:1px solid rgba(42,157,143,0.18);"><p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:9px;">You'll Need</p><p style="font-size:13px;color:var(--muted);line-height:1.7;">1oz amber glass dropper bottle · Small funnel (optional) · All ingredients at most health food stores or online.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- BONUS -->
+<div id="panel-bonus" class="panel">
+  <div class="panel-intro"><span class="label">More Practices</span><h2>Extra Rituals Worth Keeping</h2><div class="gold-rule"></div><p>You don't need all of these. Pick two or three that call to you and actually do them. Consistency with one thing beats occasional perfection with everything.</p></div>
+  <div class="bonus-grid">
+    <div class="bonus-card"><span class="bonus-emoji">💧</span><p class="bonus-name">Warm Lemon Water</p><p class="bonus-desc">Before coffee, before anything. 16oz warm water with half a lemon. Add a pinch of sea salt for electrolytes. Wakes up digestion and gives your liver something to work with first thing.</p></div>
+    <div class="bonus-card"><span class="bonus-emoji">🌿</span><p class="bonus-name">Dry Brushing</p><p class="bonus-desc">Before your shower, 3–5 minutes. Always brush toward the heart. Moves your lymphatic system, exfoliates dead skin, improves circulation. Genuinely makes you feel more alive in your body.</p></div>
+    <div class="bonus-card"><span class="bonus-emoji">🌙</span><p class="bonus-name">Evening Magnesium</p><p class="bonus-desc">Most women are deficient and don't know it. Magnesium glycinate at night supports deep sleep, reduces anxiety, and relaxes muscle tension. 200–400mg before bed.</p></div>
+    <div class="bonus-card"><span class="bonus-emoji">☀️</span><p class="bonus-name">10 Minutes of Sun</p><p class="bonus-desc">Before 10am if you can. No sunscreen for this part. Natural light regulates your circadian rhythm, boosts vitamin D, and resets your mood. Improves your sleep that same night.</p></div>
+    <div class="bonus-card"><span class="bonus-emoji">🦶</span><p class="bonus-name">Grounding / Earthing</p><p class="bonus-desc">Barefoot on grass or soil for 10–20 minutes. Direct skin contact with the earth reduces cortisol, decreases inflammation, and brings you back into your body when your head has been running things.</p></div>
+    <div class="bonus-card"><span class="bonus-emoji">📖</span><p class="bonus-name">Evening Brain Dump</p><p class="bonus-desc">Not journaling. Not gratitude lists. Just emptying your mind onto paper for 5 minutes before sleep. Write anything. Don't reread it. Stops your brain from processing the day while you sleep.</p></div>
+  </div>
+</div>
+
+</div><!-- /panels -->
+
+<footer class="page-footer">
+  <p>Your body is the instrument.</p>
+  <div style="width:40px;height:1px;background:var(--gold);margin:14px auto;"></div>
+  <span class="sig">To living our dreams. — Aurailia</span>
+</footer>
+
+<script>
+/* ── SPARKLES ── */
+const canvas=document.getElementById('sparkleCanvas');
+const ctx=canvas.getContext('2d');
+let W,H,sparks=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+function mkSpark(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+0.7,op:Math.random()*0.4+0.08,vy:-(Math.random()*0.22+0.05),vx:(Math.random()-.5)*0.15,phase:Math.random()*Math.PI*2,freq:Math.random()*0.016+0.005,gold:Math.random()>.38};}
+function initSparks(){sparks=[];const n=Math.floor(W*H/8500);for(let i=0;i<n;i++)sparks.push(mkSpark());}
+function drawDiamond(x,y,r,color,op){ctx.save();ctx.globalAlpha=op;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r*.5,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.5,y);ctx.closePath();ctx.fill();ctx.restore();}
+function loop(){ctx.clearRect(0,0,W,H);sparks.forEach(s=>{s.phase+=s.freq;s.y+=s.vy;s.x+=s.vx;const op=s.op*(0.5+0.5*Math.sin(s.phase));drawDiamond(s.x,s.y,s.r,s.gold?'#C9A96E':'#2A9D8F',op);if(s.y<-10){s.y=H+10;s.x=Math.random()*W;}});requestAnimationFrame(loop);}
+window.addEventListener('resize',()=>{resize();initSparks();});
+resize();initSparks();loop();
+
+/* ── TABS ── */
+function showTab(name,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(observeTimeline,60);
+}
+
+/* ── TIMELINE ── */
+function observeTimeline(){
+  const items=document.querySelectorAll('.timeline-item');
+  const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*90);});},{threshold:0.12});
+  items.forEach(el=>{el.classList.remove('visible');obs.observe(el);});
+}
+observeTimeline();
+
+/* ── EFT TOGGLE ── */
+function toggleEft(id){const el=document.getElementById(id);const was=el.classList.contains('open');document.querySelectorAll('.eft-script-card').forEach(v=>v.classList.remove('open'));if(!was)el.classList.add('open');}
+
+/* ── TTS ENGINE ── */
+const VIZ_SCRIPTS = {
+  w1: `Close your eyes. Take three slow breaths — in through the nose, out through the mouth. Let your body relax into whatever surface is holding you right now. Now — imagine it's six months from now. You've done the work. The clarity came. The offers are selling. The income is consistent. And you woke up this morning in a life that feels like yours. What does your morning look like? Notice the details. Where are you? What does the light look like in the room? Is there coffee already made, or do you make it yourself, slowly, with no rush? Feel the unhurried quality of this morning. Nobody is demanding anything of you yet. You made enough last month that today feels like choice, not obligation. Your phone is nearby. You check it — not because you're anxious, but because you've learned to expect good news. There's a Stripe notification. Another one. You smile — not because it surprises you anymore, but because it still feels good. Feel what it's like in your chest. Not excitement exactly. Steadier than that. A settledness. A knowing that says — this is just how it is now. This is what I built. Someone reaches out today — a woman who's been following you for months. She says — I don't know exactly why, but I trust you. I'm ready. You don't have to chase her. She came. Because your frequency does the talking when you're not in the room. Stay here for a few more breaths. Let your body memorize this feeling. Not as a fantasy — as a memory of something that's already on its way. When you're ready, take one deep breath. Open your eyes. Bring that feeling with you into the day.`,
+  w2: `Settle in. Close your eyes. Breathe. I want you to meet someone. She lives in a future that's closer than you think. She is you — but she stopped waiting for permission. She made the decision. And then she became her. See her walking into a room. Notice how she carries herself — not because she's performing confidence, but because she knows who she is. She knows her offer. She knows her worth. She doesn't shrink when someone asks what she does. She tells them, simply and clearly, and watches their eyes light up. She charges what she's worth. Not because she worked up the courage — but because she stopped believing that her price needed defending. The number comes out of her mouth like any other fact about herself. She runs her business from a place of energy, not depletion. She has boundaries. She has systems. She has clients who light her up. And she built it from her essence — not from someone else's template. Now — step into her body. Feel what it's like to be her. How does she breathe? How does she sit? What does she say yes to? What does she say no to — without explanation? This isn't pretending. This is practicing. The gap between who you are and who she is closes every time you do this. She's not a fantasy. She's a direction. And you're already moving. Take a breath. Let her settle into you. Open your eyes when you're ready.`,
+  h1: `Close your eyes. Take a full breath in — all the way down into your belly. Hold it for a moment. And let it go completely. Bring your awareness into your body. Not to judge it. Not to fix it. Just to be in it. Notice where you're holding tension. Your jaw, your shoulders, the space behind your eyes. Breathe into those places. Let them soften. Now imagine a warm, golden light gathering at the crown of your head. It's the color of sunlight through honey. It's warm. It's intelligent. It knows what your body needs. Watch it begin to move downward — slowly, intentionally — through your skull, your neck, your throat. It loosens everything it touches. Old tension releases. Stagnant energy moves. Anywhere there's been pain, tightness, fatigue — the light moves through it like warmth through cold water. It fills your chest. Your lungs expand. Your heart softens. Feel it move through your arms — all the way to your fingertips. Feel your hands fill with warmth. It moves into your belly, your organs, your lower back — anywhere you've been carrying weight that isn't yours. Let the light loosen it. You don't have to know what you're releasing. Just let it go. Down through your hips, your legs, your feet. The golden light collects in the soles of your feet and flows down into the earth, taking everything that doesn't belong to you with it. Now — your whole body is filled with this warmth. You feel light. Clear. Energized in the way a deep rest feels — not amped up, but genuinely alive. This is your natural state. This is the body you were born into. Breathe this in. Tell your body — I hear you. I'm here. I'm taking care of you. When you're ready, wiggle your fingers and toes. Take one more deep breath. Open your eyes.`,
+  h2: `Close your eyes. Breathe in slowly. Out slowly. Let your body be heavy. Turn your attention inward — past your thoughts, past your feelings, all the way into your physical body. Into the cells themselves. Billions of them, working right now without you asking them to. Your heart beating. Your blood moving. Your lungs expanding. Your body is doing extraordinary things and you didn't have to direct any of it. Now — if there's a place in your body that needs support, bring your awareness there. No judgment. Just attention. Breathe into it like you'd breathe warmth into cold hands. Imagine your cells responding to your attention. They recognize being seen. They relax under the warmth of your focus. The intelligence in your body — the same intelligence that heals a cut without your instruction — is already working. You're just joining it. See this area of your body vibrant. Functioning perfectly. Every cell doing its job, supported, nourished, clear. Whatever story you've told about this part of your body — set it down for now. Just see it whole. Take three slow breaths and say silently — My body is my home. My body is healing. My body knows what to do. When you're ready, come back slowly. Bring your hands to the place you were sending healing. Hold them there for a moment. Say thank you.`,
+  l1: `Find a comfortable position. Close your eyes. Take three full breaths and feel yourself settle. I want you to imagine a morning — not too far from now — where you wake up and you're not alone. There's another presence in the room. Someone who chose you, fully and consciously. Someone who thinks you're the most fascinating person they've ever met. Not because you performed for them. Because you were exactly yourself. Don't worry about what they look like right now. Feel the quality of this relationship instead. Feel what it's like to be known by someone — really known. Your complexity, your magic, your mess, your brilliance — all of it received. All of it loved. Feel what it's like to say what you think without editing yourself first. To take up the space you actually need. To be seen in the fullness of who you are and have someone lean in closer because of it — not in spite of it. This relationship doesn't drain you. It replenishes you. You're both growing. You're both choosing each other on purpose, not out of habit or fear or loneliness — but because being together makes both of you more alive. Now bring your attention to your heart. Feel it open — not grasping, not searching, just open. The frequency of someone who is ready to receive love without bracing for it to be taken away. The right person doesn't need you to be different. They need you to be more of who you already are. Take a breath. Place your hand on your heart. Say silently — I am ready. I am worthy. I am magnetic. Love is already moving toward me. When you feel complete, open your eyes slowly.`,
+  l2: `Close your eyes. Breathe. Let everything that isn't this moment fall away. I want you to see yourself — not as you critique yourself, but as someone who loves you deeply would see you. With eyes that notice all the ways you try. All the times you got back up. All the care you pour into everything and everyone around you. What would it feel like to receive that love — not from someone else, but from yourself? Not as a concept. As an actual felt experience in your body. Place your hand on your chest. Feel the warmth of your own palm against your heart. This simple gesture — your hand over your own heart — is one of the most regulating things you can do for your nervous system. Your body responds to your own touch. Breathe into your hand. Let your heart soften under it. And say — silently or aloud — whatever it is you most need to hear right now. The thing you've been waiting for someone else to say. Say it to yourself. Say it and mean it. You don't have to earn this. You don't have to be further along, clearer, thinner, more successful, more healed. You get to be loved exactly as you are today. The version of you that's still figuring it out. She deserves love too. Especially her. Stay here as long as you need. When you're ready — open your eyes and do one small thing today that shows yourself that you mean it.`
+};
+
+const ttsState = {};
+let activeTTS = null;
+
+function getState(id) {
+  if (!ttsState[id]) {
+    ttsState[id] = { utterance: null, speed: 1.0, playing: false, startTime: 0, elapsed: 0, duration: 0, ticker: null };
+  }
+  return ttsState[id];
+}
+
+function stopAll(exceptId) {
+  window.speechSynthesis.cancel();
+  Object.keys(ttsState).forEach(id => {
+    if (id === exceptId) return;
+    const s = ttsState[id];
+    s.playing = false;
+    clearInterval(s.ticker);
+    const btn = document.querySelector(`#player-${id} .tts-play-btn`);
+    if (btn) btn.classList.remove('playing');
+    const st = document.getElementById(`status-${id}`);
+    if (st) st.textContent = 'Press play — close your eyes after a moment';
+  });
+}
+
+const SPEEDS = [0.75, 1.0, 1.25, 0.5];
+const SPEED_LABELS = ['0.75× speed', '1× speed', '1.25× speed', '0.5× speed'];
+
+function cycleSpeed(id) {
+  const s = getState(id);
+  const idx = SPEEDS.indexOf(s.speed);
+  const next = (idx + 1) % SPEEDS.length;
+  s.speed = SPEEDS[next];
+  document.getElementById(`speed-${id}`).textContent = SPEED_LABELS[next];
+  if (s.playing) { stopTTS(id); startTTS(id); }
+}
+
+function toggleTTS(id) {
+  const s = getState(id);
+  if (s.playing) { stopTTS(id); } else { stopAll(id); startTTS(id); }
+}
+
+function startTTS(id) {
+  const s = getState(id);
+  const text = VIZ_SCRIPTS[id];
+  if (!text) return;
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = s.speed;
+  utter.pitch = 0.92;
+  utter.volume = 1;
+
+  // pick a calm female voice if available
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v =>
+    /samantha|karen|victoria|moira|fiona|zira|hazel/i.test(v.name)
+  ) || voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
+    || voices.find(v => v.lang.startsWith('en'))
+    || voices[0];
+  if (preferred) utter.voice = preferred;
+
+  // rough duration estimate: ~120 words/min at 1× speed
+  const wordCount = text.split(/\s+/).length;
+  s.duration = (wordCount / 120) * 60 / s.speed;
+  s.startTime = Date.now();
+  s.elapsed = 0;
+  s.playing = true;
+  s.utterance = utter;
+
+  const btn = document.querySelector(`#player-${id} .tts-play-btn`);
+  const statusEl = document.getElementById(`status-${id}`);
+  const barEl = document.getElementById(`bar-${id}`);
+  const timeEl = document.getElementById(`time-${id}`);
+
+  btn.classList.add('playing');
+  statusEl.textContent = 'Playing — close your eyes now 🌙';
+
+  s.ticker = setInterval(() => {
+    const elapsed = (Date.now() - s.startTime) / 1000;
+    const pct = Math.min((elapsed / s.duration) * 100, 100);
+    barEl.style.width = pct + '%';
+    const mins = Math.floor(elapsed / 60);
+    const secs = Math.floor(elapsed % 60);
+    timeEl.textContent = `${mins}:${secs.toString().padStart(2,'0')}`;
+  }, 500);
+
+  utter.onend = () => {
+    s.playing = false;
+    clearInterval(s.ticker);
+    btn.classList.remove('playing');
+    barEl.style.width = '100%';
+    statusEl.textContent = 'Complete ✓ — take a breath before opening your eyes';
+  };
+
+  utter.onerror = () => {
+    s.playing = false;
+    clearInterval(s.ticker);
+    btn.classList.remove('playing');
+    statusEl.textContent = 'Audio unavailable in this browser — read the summary above';
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+function stopTTS(id) {
+  const s = getState(id);
+  window.speechSynthesis.cancel();
+  s.playing = false;
+  clearInterval(s.ticker);
+  const btn = document.querySelector(`#player-${id} .tts-play-btn`);
+  if (btn) btn.classList.remove('playing');
+  const st = document.getElementById(`status-${id}`);
+  if (st) st.textContent = 'Paused — press play to continue';
+}
+
+function seekTTS(id, e) {
+  const s = getState(id);
+  const track = e.currentTarget;
+  const pct = e.offsetX / track.offsetWidth;
+  if (s.playing) {
+    stopAll(id);
+    // seeking not natively supported — restart and note limitation
+    s.elapsed = pct * s.duration;
+    startTTS(id);
+  }
+}
+
+// preload voices
+window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+
+/* ── BOX BREATHING ── */
+let breathRunning = false;
+function startBreath() {
+  if (breathRunning) {
+    breathRunning = false;
+    document.querySelector('.breath-btn').textContent = 'Begin Box Breathing';
+    document.getElementById('breathStatus').textContent = '';
+    const c = document.getElementById('breathCircle');
+    c.textContent = 'Ready'; c.style.transform = 'scale(1)'; return;
+  }
+  breathRunning = true;
+  document.querySelector('.breath-btn').textContent = 'Stop';
+  const phases = [
+    {label:'INHALE',dur:4,scale:1.55,bg:'rgba(42,157,143,0.35)'},
+    {label:'HOLD',dur:4,scale:1.55,bg:'rgba(201,169,110,0.3)'},
+    {label:'EXHALE',dur:4,scale:1.0,bg:'rgba(42,157,143,0.1)'},
+    {label:'HOLD',dur:4,scale:1.0,bg:'rgba(201,169,110,0.1)'}
+  ];
+  let pi = 0, rounds = 0;
+  function runPhase() {
+    if (!breathRunning) return;
+    const ph = phases[pi];
+    const c = document.getElementById('breathCircle');
+    const s = document.getElementById('breathStatus');
+    s.textContent = ph.label;
+    c.style.background = `radial-gradient(circle,${ph.bg},rgba(42,157,143,0.04))`;
+    c.style.transition = `transform ${ph.dur * 1000 - 80}ms ease`;
+    c.style.transform = `scale(${ph.scale})`;
+    let count = ph.dur; c.textContent = count;
+    const t = setInterval(() => {
+      if (!breathRunning) { clearInterval(t); return; }
+      count--;
+      if (count > 0) { c.textContent = count; }
+      else {
+        clearInterval(t); pi++;
+        if (pi >= phases.length) {
+          pi = 0; rounds++;
+          if (rounds >= 4) {
+            breathRunning = false;
+            s.textContent = 'COMPLETE ✓';
+            c.textContent = '✓'; c.style.transform = 'scale(1)';
+            document.querySelector('.breath-btn').textContent = 'Begin Again'; return;
+          }
+        }
+        runPhase();
+      }
+    }, 1000);
+  }
+  runPhase();
+}
+</script>
+</body>
+</html>
