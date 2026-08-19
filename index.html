@@ -32,6 +32,12 @@ body{background:var(--white);color:var(--text);font-family:'Jost',sans-serif;fon
 .hero-sub{font-size:18px;color:var(--muted);max-width:440px;margin:0 auto;line-height:1.78;}
 
 /* ── LAYOUT SHELL ── */
+.app-shell-wrap{
+  max-width:1500px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+}
 .app-shell{
   display:flex;
   position:relative;
@@ -89,7 +95,7 @@ body{background:var(--white);color:var(--text);font-family:'Jost',sans-serif;fon
 .main{
   flex:1;
   min-width:0;
-  padding:56px 48px 100px;
+  padding:56px 64px 100px;
 }
 
 /* ── PANELS ── */
@@ -308,6 +314,7 @@ body{background:var(--white);color:var(--text);font-family:'Jost',sans-serif;fon
 </section>
 
 <!-- APP SHELL -->
+<div class="app-shell-wrap">
 <div class="app-shell">
 
   <!-- LEFT SIDEBAR -->
@@ -678,6 +685,7 @@ body{background:var(--white);color:var(--text);font-family:'Jost',sans-serif;fon
     </div>
 
   </main>
+</div>
 </div>
 
 <footer class="page-footer">
